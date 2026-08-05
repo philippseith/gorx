@@ -47,7 +47,7 @@ func (v *viewModel[T]) unsubscribe() {
 	}
 }
 
-func newViewModel[T any](ctx context.Context, socket live.Socket, model rx.Subscribable[T]) (any, error) {
+func newViewModel[T any](ctx context.Context, socket *live.Socket, model rx.Subscribable[T]) (any, error) {
 	vm, ok := socket.Assigns().(*viewModel[T])
 	if !ok {
 		vm = &viewModel[T]{}
@@ -74,7 +74,7 @@ func newViewModel[T any](ctx context.Context, socket live.Socket, model rx.Subsc
 	return vm, nil
 }
 
-func tearDownViewModel[T any](socket live.Socket) error {
+func tearDownViewModel[T any](socket *live.Socket) error {
 	if vm, ok := socket.Assigns().(*viewModel[T]); ok {
 		vm.unsubscribe()
 	}

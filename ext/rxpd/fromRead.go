@@ -49,7 +49,7 @@ func FromRead[T any](ctx context.Context, read func() rx.ResultChan[T], options 
 							result = rx.Result[T]{Err: fmt.Errorf("panic in FromRead using %T.Read(): %v.\n%s", p, r, string(debug.Stack()))}
 						}
 					}()
-					result = <-p.propertyOption.read()
+					result = <-p.read()
 					return result
 				}()
 				if result.Err != nil {
